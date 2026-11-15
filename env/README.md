@@ -1,0 +1,12 @@
+# Environment
+reproducible conda environment for the RiboSeqPy (Linux and macOS)
+# Install
+Anaconda (or Miniconda) must be installed first.
+Download: https://docs.conda.io/en/latest/miniconda.html
+1. Install conda-lock into the base environment :
+conda install -n base -c conda-forge conda-lock
+2. Create the environment from the lock file:
+conda-lock install -n riboseq env/conda-lock.yml
+# Files
+"environment.yml" flexible one may adjust version depending on your systems ("conda env create --file env/environment.yml")
+"conda-lock.yml" exact pins and version for linux-64, osx-64, osx-arm64

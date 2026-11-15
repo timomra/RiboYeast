@@ -1,0 +1,14 @@
+name: riboseq
+channels:
+  - conda-forge # some dependencies don't run without it
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.10
+  - cutadapt
+  - hisat2>=2.0.5 # as said in the README
+  - bowtie2
+  - samtools
+  - pysam
+  - pigz
+
