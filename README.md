@@ -6,7 +6,7 @@
 > Their Github for experimental protocols: https://github.com/GCA-VH-lab/Lab_protocols
 
 
-### Contents:
+# Contents:
 
 `data/`: Raw datasets used for the analysis
 
@@ -21,6 +21,15 @@
 `results`: Figures, tables and reports generated 
 
 
+
+
+
+
+
+
+
+---
+# Jobs/Deadlines
 
 **We will each do our own parts as per the deadlines, and will have a meeting on the 15th of December to discuss the final write-up/report**
 
