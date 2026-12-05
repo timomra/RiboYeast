@@ -5,6 +5,23 @@
 
 > Their Github for experimental protocols: https://github.com/GCA-VH-lab/Lab_protocols
 
+
+### Contents:
+
+`data/`: Raw datasets used for the analysis
+
+`doc/`: Notes and documentation about how we reproduced the analysis
+
+`env/`: The environment used, and how to configure it. 
+
+`intermediate/`: output/intermediate files from the processing of sequencing data. 
+
+`scripts/`: scripts used to convert the raw data found under `data/` and the results under `results/`
+
+`results`: Figures, tables and reports generated 
+
+
+
 **We will each do our own parts as per the deadlines, and will have a meeting on the 15th of December to discuss the final write-up/report**
 
 Please don't hesitate to message the group if you're struggling to do anything, want to redistribute tasks or change deadlines :)
