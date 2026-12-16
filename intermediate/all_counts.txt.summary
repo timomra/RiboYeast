@@ -1,0 +1,15 @@
+Status	intermediate/Aligning/ERR2660262.bam	intermediate/Aligning/ERR2660263.bam	intermediate/Aligning/ERR2660264.bam	intermediate/Aligning/ERR2660265.bam	intermediate/Aligning/ERR2660266.bam	intermediate/Aligning/ERR2660267.bam	intermediate/Aligning/ERR2660269.bam	intermediate/Aligning/ERR2660271.bam
+Assigned	67872822	58155946	62501391	61866048	85282694	62418003	55024170	60124005
+Unassigned_Unmapped	0	0	0	0	0	0	0	0
+Unassigned_Read_Type	0	0	0	0	0	0	0	0
+Unassigned_Singleton	0	0	0	0	0	0	0	0
+Unassigned_MappingQuality	0	0	0	0	0	0	0	0
+Unassigned_Chimera	0	0	0	0	0	0	0	0
+Unassigned_FragmentLength	0	0	0	0	0	0	0	0
+Unassigned_Duplicate	0	0	0	0	0	0	0	0
+Unassigned_MultiMapping	0	0	0	0	0	0	0	0
+Unassigned_Secondary	0	0	0	0	0	0	0	0
+Unassigned_NonSplit	0	0	0	0	0	0	0	0
+Unassigned_NoFeatures	319839	419554	3580326	3036827	315182	263861	3556964	3010937
+Unassigned_Overlapping_Length	0	0	0	0	0	0	0	0
+Unassigned_Ambiguity	4492711	3809647	3038844	3028947	4952534	3736237	2523554	2712988

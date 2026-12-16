@@ -4,3 +4,4 @@ data/*.fastq*
 *.ht2
 *.fa
 ScerR64-1-1.85.gtf
+logs/
