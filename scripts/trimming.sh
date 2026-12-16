@@ -4,17 +4,17 @@
 #SBATCH --nodes=1
 #SBATCH --time=4:00:00
 
-# 1. Load the environment
+#Load the environment
 module load anaconda3
 conda activate riboseq
-# 2.
+
 RAW_DIR="/scratch/grp/msc_appbio/RiboYeast_G12/data"
 OUT_DIR="/scratch/grp/msc_appbio/RiboYeast_G12/intermediate/1-Trimming"
 ADAPTER="CTGTAGGCACCATCAAT"
 
 echo "Starting trimming..."
 
-# 3. Loop through files and trim
+#Loop through files and trim
 for file in ${RAW_DIR}/ERR2660*.fastq.gz; do filename=$(basename "$file")
 echo "Trimming $filename..."
 
