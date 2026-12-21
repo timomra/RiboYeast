@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Final Report:
 
 > https://docs.google.com/document/d/1a7xTivViH7ZNJgvL_wakK0fztAK7i-xTmpdJ0SyBOwQ/edit?usp=sharing
@@ -66,10 +65,6 @@ Download fastqfiles and reproduce <mark>figures 1a-e, and supplementary 3a-e</ma
 `Deadline: 15th December`
 
 
-
-
-
-=======
 # Overview:
 > Aim: To reproduce the analysis from https://www.nature.com/articles/s41598-019-39403-y#Sec15
 
@@ -123,9 +118,3 @@ Download fastqfiles and reproduce <mark>figures 1a-e, and supplementary 3a-e</ma
 - Figure 5
 - (possibly figure 4****) 
 `Deadline: 15th December`
-
-
-
-
-
->>>>>>> c9d516e (organised_repo_2)
