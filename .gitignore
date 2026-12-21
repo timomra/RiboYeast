@@ -1,2 +1,9 @@
 data/*.fastq*
 *.out
+data/*.fastq*
+*.out
+*.bt2
+*.ht2
+*.fa
+ScerR64-1-1.85.gtf
+logs/
