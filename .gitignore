@@ -7,3 +7,7 @@ logs/
 *.fpkm_tracking
 *.fpkm_tracking
 *.gtf
++MyNotes/+bin +MyNotes/Butler_translation.pdf +MyNotes/Cheikh_commands.md +MyNotes/HowtoGithub.md +MyNotes/MyTokens +MyNotes/Paper_information +MyNotes/PolysomeProfiling.md +MyNotes/PolysomeProfiling_2017.pdf +MyNotes/README.md +MyNotes/Reproducibility_Notes +MyNotes/RiboSeq.md +MyNotes/RiboSeq.pdf +MyNotes/RiboSeqPy +MyNotes/Ribosome profiling - Wikipedia.pdf +MyNotes/RibosomeRecycling.pdf +MyNotes/TranslationInDisease.pdf +MyNotes/_Brief.pdf +MyNotes/group_details
+dag.png
+.snakemake/
++MyNotes/
