@@ -13,3 +13,4 @@ dependencies:
   - pigz
   - subread
   - cufflinks
+  - snakemake
