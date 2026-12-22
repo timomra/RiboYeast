@@ -7,3 +7,6 @@ data/*.fastq*
 *.fa
 ScerR64-1-1.85.gtf
 logs/
+
+*.fpkm_tracking
+*.fpkm_tracking
