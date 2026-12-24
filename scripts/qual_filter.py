@@ -1,5 +1,4 @@
 import sys
-import os
 import gzip
 import math
 
@@ -28,7 +27,6 @@ class fq_read:
         self.identifier = identifier
         self.seq = seq
         self.q_scores = q_scores
-
 
     def read_q_check(self,read_min_len,read_max_len,quality_threshold):
         """
@@ -96,7 +94,7 @@ def qual_filter(in_file,out_file,quality_threshold,read_min_len,read_max_len):
 
 
 def main():
-    # Handle invalid arguments
+    # Handle invalid number of arguments
     if len(sys.argv) != 6:
         sys.exit("Invalid number of inputs for qual_filter, Please enter exactly 5 argements:\n <arg1> input fastq.gz file \n <arg2> output_fastq file\n <arg3> read_quality_threshold\n <arg4> minimum_read_length\n <arg5> maximum_read_length\n")
 

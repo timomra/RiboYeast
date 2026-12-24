@@ -1,5 +1,3 @@
-# put rule all here if want to be able to run it all.
-
 rule trimming:
     input:
         # data/{sample}.fastq
@@ -18,11 +16,10 @@ rule trimming:
 
 
 
-rule quality_filtering:
+rule quality_filtering_riboseq:
     input:
         # intermediate/{sample}.fastq
         "intermediate/snake_trimmed_ERR2660262_sub.fastq.gz"
-
 
     output: 
         # intermediate/{sample}.fastq
@@ -44,19 +41,47 @@ rule ncrna:
     input:
         "intermediate/snake_qual_filtered_ERR2660262_sub.fastq"
     output:
+        "intermediate/snake_ncRNArem_ERR2660262_sub.fastq"
+
+    params:
+        ncRNA_index = "data/Indexes/ncRNA" 
 
     shell:
-        # bowtie2 --no-unal --trim3 1 -p 2 --un ${out_dir}/subtracted_${clean_name} -x ${BASE_DIR}/ncRNA_index -U "$file" -S /dev/null
-        
-        # bowtie2 --no-unal -p 2 --un ${out_dir}/subtracted_${clean_name} -x ${BASE_DIR}/ncRNA_index -U "$file" -S /dev/null
+        'bowtie2 --no-unal -p 2 --un {output} -x {params.ncRNA_index} -U {input} -S "/dev/null"'
+        # their original command:
         # bowtie2 --no-unal -p 6 --un" {output directory}, "-x" "0-References/Indexes/ncRNA" "-U" {input directory} -S {"4-Subtracted/SAM/" + iX + ".sam"}]
+        
+        
+rule genome_align_riboseq:
+    input:
+        "intermediate/snake_ncRNArem_ERR2660262_sub.fastq"
+    output:
+        sam="intermediate/snake_aligned_ERR2660262_sub.sam",
+        bam="intermediate/snake_aligned_ERR2660262_sub.bam",
+        bai="intermediate/snake_aligned_ERR2660262_sub.bam.bai"
+        #"intermediate/snake_aligned_ERR2660262_sub."
 
-        bowtie2 --no-unal 1 -p 2 --un ${out_dir}/subtracted_${clean_name} \
-            -x ${BASE_DIR}/ncRNA_index \
-            -U "$file" \
-            -S /dev/null
+    params:
+        cpu=6,
+        genome="data/Indexes/Genome",
+        mem="500M"  # <- change to 4G on HPC
+
+    shell:
+        """
+        # Commands adapted from genomeAlign() and SamToBam() in RiboSeqPy's Pipeline_part_1.py on their Github
+
+        # First we do the alignment with hisat2 which gives us a SAM file. 
+        hisat2 --no-unal -p {params.cpu} -k 2 --no-softclip --dta -x {params.genome} -U {input} -S {output.sam}
         
+        # We then sort the SAM file and convert it into a BAM file 
+        samtools sort -m {params.mem} -@ 4 -o {output.bam} {output.sam}
+
+        # We then create index-sorted BAM.bai file for fast random access 
+        samtools index {output.bam}
+
+        """
         
-        
+
+
 
 

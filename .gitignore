@@ -11,3 +11,7 @@ logs/
 dag.png
 .snakemake/
 +MyNotes/
+*.bam*
+*.sam
+*.fastq*
+*.h5
