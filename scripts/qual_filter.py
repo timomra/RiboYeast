@@ -70,7 +70,6 @@ def qual_filter(in_file,out_file,quality_threshold,read_min_len,read_max_len):
             if not line:
                 break
 
-
             # If the line was not empty, we continue parsing the file 
             identifier = line
 
@@ -90,7 +89,6 @@ def qual_filter(in_file,out_file,quality_threshold,read_min_len,read_max_len):
             if read.read_q_check(read_min_len,read_max_len,quality_threshold): 
                 out_fq.write(identifier + "\n" + seq + "\n" + plus + "\n" + q_scores + "\n")
 
-        
 
 
 def main():

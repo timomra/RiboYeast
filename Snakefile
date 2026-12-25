@@ -82,6 +82,18 @@ rule genome_align_riboseq:
         """
         
 
+rule counts_rpm:
+    input:
+        "intermediate/snake_aligned_ERR2660262_sub.bam"
+
+    output:
+        "intermediate/snake_counts_ERR2660262_sub.h5"
+
+    shell:
+        """
+        python scripts/raw_assign.py '{input}' '{output}'
+        """
+
 
 
 

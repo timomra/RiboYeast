@@ -1,0 +1,33 @@
+# Configuration file for rp-bp 
+# https://rp-bp.readthedocs.io/en/latest/howto-config.html
+# The authors stated that default parameters were used
+
+# I presumed these three data files to be those used to configure rp-bp as 
+# these were specifically mentioned as the three additional files in the README.md 
+# and are the exact three required inputs for config
+
+# I presumed these three data files to be those used to configure rp-bp as
+# these were specifically mentioned as the three additional files in the README.md
+# and match the three reference files rp-bp requires (fasta, gtf, ribosomal_fasta)
+
+# Path to the reference annotations (format GTF2).
+gtf:              "data/ScerR64-1-1.85.gtf"
+# Path to the reference genome sequence (format FASTA).
+fasta:            "data/ScerR64-1-1.85.fa"
+# ribosomal_fasta (required, input) Path to the ribosomal sequence (format FASTA).
+ribosomal_fasta:  "data/ncRNA.fa"
+
+
+genome_name:      "ScerR64-1-1.85"
+genome_base_path: ""
+ribosomal_index:  ""
+star_index:       ""
+
+
+riboseq_data: "data/"
+riboseq_samples: 
+    ERR2660266: "data/ERR2660266.fastq.gz" # methionine
+    ERR2660267: "data/ERR2660267.fastq.gz" # methionine
+    ERR2660262: "data/ERR2660262.fastq.gz" # WT
+    ERR2660263: "data/ERR2660263.fastq.gz" # WT
+
