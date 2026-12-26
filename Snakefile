@@ -96,4 +96,3 @@ rule counts_rpm:
 
 
 
-

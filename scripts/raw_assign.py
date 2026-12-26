@@ -55,7 +55,7 @@ def raw_to_counts_rpm(
             position_read_counts[mapped_read_info] = position_read_counts.get(mapped_read_info, 0)
             position_read_counts[mapped_read_info] +=1
 
-    # Now put all the counts into one datafram
+    # Now put all the counts for that sample into one dataframe
     read_counts = pd.DataFrame(
         [(*key, n) for key, n in position_read_counts.items()],
         columns=["chromosome", "length", "strand", "position", "reads"],
@@ -67,7 +67,7 @@ def raw_to_counts_rpm(
     # Save it as a .h5 to save memory.
     read_counts.to_hdf(outfile, key="counts", mode="w")
 
-    return
+    return 
 
 
 
@@ -82,6 +82,7 @@ def main():
     )
 
     return
+
 
 
 if __name__ =="__main__":
