@@ -19,13 +19,13 @@ ribosomal_fasta:  "data/ncRNA.fa"
 
 
 genome_name:      "ScerR64-1-1.85"
-genome_base_path: ""
-ribosomal_index:  ""
-star_index:       ""
+genome_base_path: "results/rpbp/"
+ribosomal_index:  "results/rpbp/"
+star_index:       "results/rpbp/"
 
 
-riboseq_data: "data/"
-riboseq_samples: 
+riboseq_data: "results/rpbp/"
+riboseq_samples:
     ERR2660266: "data/ERR2660266.fastq.gz" # methionine
     ERR2660267: "data/ERR2660267.fastq.gz" # methionine
     ERR2660262: "data/ERR2660262.fastq.gz" # WT
