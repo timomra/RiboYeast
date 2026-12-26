@@ -106,10 +106,5 @@ def main():
 
 
 
-    # Will eventually take these from the command line
-    # quality = float("0.80")
-    # read_min_len = int('25')
-    # read_max_len = int('35')
-
 if __name__ == "__main__":
     main()

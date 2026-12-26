@@ -56,10 +56,9 @@ rule genome_align_riboseq:
     input:
         "intermediate/snake_ncRNArem_ERR2660262_sub.fastq"
     output:
-        sam="intermediate/snake_aligned_ERR2660262_sub.sam",
-        bam="intermediate/snake_aligned_ERR2660262_sub.bam",
-        bai="intermediate/snake_aligned_ERR2660262_sub.bam.bai"
-        #"intermediate/snake_aligned_ERR2660262_sub."
+        sam="intermediate/RiboSeqPy/5-Aligned/snake_aligned_ERR2660262_sub.sam",
+        bam="intermediate/RiboSeqPy/5-Aligned/snake_aligned_ERR2660262_sub.bam",
+        bai="intermediate/RiboSeqPy/5-Aligned/snake_aligned_ERR2660262_sub.bam.bai"
 
     params:
         cpu=6,
@@ -78,22 +77,22 @@ rule genome_align_riboseq:
 
         # We then create index-sorted BAM.bai file for fast random access 
         samtools index {output.bam}
-
         """
-        
 
-rule counts_rpm:
+
+rule RiboSeqPy_Run:
     input:
-        "intermediate/snake_aligned_ERR2660262_sub.bam"
+        "intermediate/RiboSeqPy/5-Aligned/snake_aligned_ERR2660262_sub.bam"
 
     output:
-        "intermediate/snake_counts_ERR2660262_sub.h5"
+        raw_assignments="intermediate/RiboSeqPy/6-AssignRaw/snake_aligned_ERR2660262_sub_5-End_25-35_iv.h5",
+        # Specify the start file since this is the one that was important for their supplementary figure
+        metagene_table="intermediate/RiboSeqPy/7-MetagTbl/snake_aligned_ERR2660262_sub_5-End_25-35_rpm_Start_iv_Meta_Sum.txt"
 
     shell:
         """
-        python scripts/raw_assign.py '{input}' '{output}'
+        bash scripts/RiboSeqPy_run.sh {input}
         """
-
 
 
 
