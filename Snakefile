@@ -1,10 +1,21 @@
+rule all:
+    input:
+        expand("intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
+                sample=[
+                    "ERR2660266",  # Treated
+                    "ERR2660267",  # Treated
+                    "ERR2660269",  # Normal
+                    "ERR2660271"   # Normal
+                    ])
+
+
 rule trimming:
     input:
         # data/{sample}.fastq
-        "data/ERR2660262_sub.fastq.gz"
+        "data/{sample}.fastq.gz"
     output: 
         # intermediate/{sample}.fastq
-        "intermediate/snake_trimmed_ERR2660262_sub.fastq.gz"
+        "intermediate/trimmed_{sample}.fastq.gz"
     params:
         adapter="CTGTAGGCACCATCAAT",
         cores=1
@@ -19,11 +30,11 @@ rule trimming:
 rule quality_filtering_riboseq:
     input:
         # intermediate/{sample}.fastq
-        "intermediate/snake_trimmed_ERR2660262_sub.fastq.gz"
+        "intermediate/trimmed_{sample}.fastq.gz"
 
     output: 
         # intermediate/{sample}.fastq
-        "intermediate/snake_qual_filtered_ERR2660262_sub.fastq"
+        "intermediate/qual_filtered_{sample}.fastq"
 
     params:
         quality_threshold="0.80",
@@ -39,9 +50,9 @@ rule quality_filtering_riboseq:
 
 rule ncrna:
     input:
-        "intermediate/snake_qual_filtered_ERR2660262_sub.fastq"
+        "intermediate/qual_filtered_{sample}.fastq"
     output:
-        "intermediate/snake_ncRNArem_ERR2660262_sub.fastq"
+        "intermediate/ncRNArem_{sample}.fastq"
 
     params:
         ncRNA_index = "data/Indexes/ncRNA" 
@@ -54,16 +65,16 @@ rule ncrna:
         
 rule genome_align_riboseq:
     input:
-        "intermediate/snake_ncRNArem_ERR2660262_sub.fastq"
+        "intermediate/ncRNArem_{sample}.fastq"
     output:
-        sam="intermediate/RiboSeqPy/5-Aligned/snake_aligned_ERR2660262_sub.sam",
-        bam="intermediate/RiboSeqPy/5-Aligned/snake_aligned_ERR2660262_sub.bam",
-        bai="intermediate/RiboSeqPy/5-Aligned/snake_aligned_ERR2660262_sub.bam.bai"
+        sam="intermediate/RiboSeqPy/5-Aligned/{sample}.sam",
+        bam="intermediate/RiboSeqPy/5-Aligned/{sample}.bam",
+        bai="intermediate/RiboSeqPy/5-Aligned/{sample}.bam.bai"
 
     params:
         cpu=6,
         genome="data/Indexes/Genome",
-        mem="500M"  # <- change to 4G on HPC
+        mem="4G"   # 500M if on local
 
     shell:
         """
@@ -82,12 +93,12 @@ rule genome_align_riboseq:
 
 rule RiboSeqPy_Run:
     input:
-        "intermediate/RiboSeqPy/5-Aligned/snake_aligned_ERR2660262_sub.bam"
+        "intermediate/RiboSeqPy/5-Aligned/{sample}.bam"
 
     output:
-        raw_assignments="intermediate/RiboSeqPy/6-AssignRaw/snake_aligned_ERR2660262_sub_5-End_25-35_iv.h5",
+        raw_assignments="intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
         # Specify the start file since this is the one that was important for their supplementary figure
-        metagene_table="intermediate/RiboSeqPy/7-MetagTbl/snake_aligned_ERR2660262_sub_5-End_25-35_rpm_Start_iv_Meta_Sum.txt"
+        metagene_table="intermediate/RiboSeqPy/7-MetagTbl/{sample}_5-End_25-35_rpm_Start_iv_Meta_Sum.txt"
 
     shell:
         """
