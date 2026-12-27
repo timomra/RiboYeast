@@ -1,5 +1,5 @@
-# Start: 6
-# Stop:  7
+# Start: 9
+# Stop: 13
 #
 # \\  1 - Download the data
 # \\  2 - Perform adapter trimming on downloaded FASTQ files

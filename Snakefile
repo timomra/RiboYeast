@@ -1,11 +1,43 @@
+# Use a dictionary to store samples next to their labels
+# (which are needed for step 2 to access the corresponding
+# offsets from their given file)
+
+SAMPLE_NAME = {
+    "ERR2660262": "WTS1_1m"    , # Treated
+    "ERR2660266": "MetS2_1m"   , # Treated
+    "ERR2660263": "WTS3_1m"    , # Normal
+    "ERR2660267": "MetS4_1m"   , # Normal
+    
+    "ERR2660262_sub": "WTS1_1m"  # <- this isnt actually used in the real run, the WTS1_1m is just a placeholder  
+}
+
+def sample_to_name(wildcard):
+    """
+    An input function which gets the samples corresponding name 
+
+    (from snakemake docs):
+    Input functions take as single argument a wildcards object,
+    that allows to access the wildcards values via attributes.
+    They have to return a string or a list of strings 
+    
+    we can also use these within the parameters block if we 
+    dont want to specify an input file
+    """
+    return SAMPLE_NAME[wildcard.sample]
+
+
 rule all:
     input:
+        # expand will request all of the files we want from within the script 
+        # rather than outside of it.
+        # These will be added to the wildcards object as the 'sample' attribute
         expand("intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
                 sample=[
-                    "ERR2660266",  # Treated
-                    "ERR2660267",  # Treated
-                    "ERR2660269",  # Normal
-                    "ERR2660271"   # Normal
+                    #"ERR2660262",  # Treated
+                    #"ERR2660266",  # Treated
+                    #"ERR2660269",  # Normal
+                    #"ERR2660271",  # Normal
+                    "ERR2660262_sub" # dummy test file 
                     ])
 
 
@@ -74,7 +106,7 @@ rule genome_align_riboseq:
     params:
         cpu=6,
         genome="data/Indexes/Genome",
-        mem="4G"   # 500M if on local
+        mem="500M"   # 4G on HPC, 500M if on local
 
     shell:
         """
@@ -93,17 +125,25 @@ rule genome_align_riboseq:
 
 rule RiboSeqPy_Run:
     input:
-        "intermediate/RiboSeqPy/5-Aligned/{sample}.bam"
-
+        aligned_file="intermediate/RiboSeqPy/5-Aligned/{sample}.bam",
+        # Formally this is an input since it could have changed
+        read_length_offsets="intermediate/RiboSeqPy/readlength_offsets_eEF3.txt"
     output:
         raw_assignments="intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
         # Specify the start file since this is the one that was important for their supplementary figure
-        metagene_table="intermediate/RiboSeqPy/7-MetagTbl/{sample}_5-End_25-35_rpm_Start_iv_Meta_Sum.txt"
+        metagene_table="intermediate/RiboSeqPy/7-MetagTbl/{sample}_5-End_25-35_rpm_Start_iv_Meta_Sum.txt" 
+
+    params:
+        # Use the 
+        label=sample_to_name("{sample}"),
 
     shell:
         """
-        bash scripts/RiboSeqPy_run.sh {input}
+        bash scripts/RiboSeqPy_run.sh {input.aligned_file} {params.label}
         """
+
+
+
 
 
 
