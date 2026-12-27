@@ -11,19 +11,6 @@ conda activate riboseq
 cd intermediate/RiboSeqPy/
 
 
-
-# Parse Arguments
-filepath="$1"   #<- this will be the full file path
-# Change it so that it's just the file name not the directory or the .bam part
-filename=$(echo "$filepath" | grep -o "[^/]*.bam" | grep -o '^[^.]*')
-label="$2"   #<- this will be the file's label 
-
-
-# Change the last line of the parameters file to specify the desired sample:
-sed -i "$ s/.*/$label\t$filename/" Param.in
-# Adds a newline character to the end of the line to work around their bad programming practice :(((
-sed -i -e '$a\' Param.in
-
 # Run the first part of the pipeline
 echo "===================="
 echo "===================="

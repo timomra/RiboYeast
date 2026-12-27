@@ -11,7 +11,7 @@ SAMPLE_NAME = {
     "ERR2660262_sub": "WTS1_1m"  # <- this isnt actually used in the real run, the WTS1_1m is just a placeholder  
 }
 
-def sample_to_name(wildcard):
+def sample_to_name(sample):
     """
     An input function which gets the samples corresponding name 
 
@@ -23,7 +23,7 @@ def sample_to_name(wildcard):
     we can also use these within the parameters block if we 
     dont want to specify an input file
     """
-    return SAMPLE_NAME[wildcard.sample]
+    return SAMPLE_NAME[sample]
 
 
 rule all:
@@ -123,23 +123,63 @@ rule genome_align_riboseq:
         """
 
 
-rule RiboSeqPy_Run:
+rule RiboSeqPy_part1:
     input:
-        aligned_file="intermediate/RiboSeqPy/5-Aligned/{sample}.bam",
+        aligned_file=expand("intermediate/RiboSeqPy/5-Aligned/{sample}.bam",
+                        sample=[
+                                #"ERR2660262",  # Treated
+                                #"ERR2660266",  # Treated
+                                #"ERR2660269",  # Normal
+                                #"ERR2660271",  # Normal
+                                "ERR2660262_sub" # dummy test file 
+                                ]),
+
         # Formally this is an input since it could have changed
         read_length_offsets="intermediate/RiboSeqPy/readlength_offsets_eEF3.txt"
     output:
-        raw_assignments="intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
+        raw_assignments=expand("intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
+                                sample=[
+                                        #"ERR2660262",  # Treated
+                                        #"ERR2660266",  # Treated
+                                        #"ERR2660269",  # Normal
+                                        #"ERR2660271",  # Normal
+                                        "ERR2660262_sub" # dummy test file 
+                                                        ]),
         # Specify the start file since this is the one that was important for their supplementary figure
-        metagene_table="intermediate/RiboSeqPy/7-MetagTbl/{sample}_5-End_25-35_rpm_Start_iv_Meta_Sum.txt" 
+        metagene_table=expand("intermediate/RiboSeqPy/7-MetagTbl/{sample}_5-End_25-35_rpm_Start_iv_Meta_Sum.txt",
+                                        sample=[
+                                        #"ERR2660262",  # Treated
+                                        #"ERR2660266",  # Treated
+                                        #"ERR2660269",  # Normal
+                                        #"ERR2660271",  # Normal
+                                        "ERR2660262_sub" # dummy test file 
+                                                        ]),
+
 
     params:
-        # Use the 
-        label=sample_to_name("{sample}"),
+        label=sample_to_name,
 
     shell:
         """
-        bash scripts/RiboSeqPy_run.sh {input.aligned_file} {params.label}
+        # First remove anything from the bottom of the file (i.e., the part not containing #)
+        sed -i '/#/!s/.*//' intermediate/RiboSeqPy/Param.in
+
+
+        # Then Add our file names into it
+        for sample in {input.aligned_file};
+            do 
+            # (first have to format it correctly)
+            filename=$(echo "{input.aligned_file}" | grep -o "[^/]*.bam" | grep -o '^[^.]*')
+
+            # Then add it beside it's corresponding label
+            echo '{params.label}  $filename' >>  intermediate/RiboSeqPy/Param.in
+            ;
+
+        done;
+        
+
+        # Now the pipeline can be run 
+        bash scripts/RiboSeqPy_run.sh {input.aligned_file} 
         """
 
 
