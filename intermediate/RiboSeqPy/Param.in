@@ -91,13 +91,14 @@
 # \\              Replica 1 -  S1, S2
 # \\              Replica 2 -  S3, S4
 #
-# GroupA: MetS2;MetS4
+# GroupA: ERR2660266;ERR2660267
+#
 #
 # \\ Names of semicolon ";" separated samples incubated under specific conditions TREATED
 # \\ S1;S2
 #
 #
-# GroupB: WTS1;WTS3
+# GroupB: ERR2660262;ERR2660263
 #
 # \\ Names of semicolon ";" separated samples used as CONTROL
 # \\ S3;S4
@@ -109,4 +110,8 @@
 # \\ 1 - A-site included (default)
 # \\ 2 - A-site + one codon before
 #
-file	ERR2660262_sub
+
+
+
+
+WTS1_1m	ERR2660262_sub
