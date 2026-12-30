@@ -1,7 +1,4 @@
 #!/usr/bin/env python3
-"""Fig 2c, 2d — replicate reproducibility scatter plots (RPKM).
-RPKM formula: Kasari et al. 2019, Figure 2 caption.
-"""
 import os
 import numpy as np
 import pandas as pd
