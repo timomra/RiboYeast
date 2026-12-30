@@ -20,7 +20,7 @@ echo "Starting trimming..."
 for file in ${RAW_DIR}/ERR2660*.fastq.gz; do filename=$(basename "$file")
 echo "Trimming $filename..."
 
-#cutadapt -a $ADAPTER -m 25 -o ${OUT_DIR}/trimmed_${filename} "$file"
+cutadapt -a $ADAPTER -m 25 -o ${OUT_DIR}/trimmed_${filename} "$file"
  done
 
 echo "Trimming finished"

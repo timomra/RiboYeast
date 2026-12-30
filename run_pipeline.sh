@@ -16,8 +16,7 @@ conda activate rpbp_new
 
 echo "Starting Snakemake pipeline"
 
-snakemake --cores 1
-
+snakemake --cores 1 
 
 echo "Snakemake Pipeline COMPLETE!"
 
