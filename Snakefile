@@ -5,10 +5,10 @@ rule all:
         # These will be added to the wildcards object as the 'sample' attribute
         expand("intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
                 sample=[
-                    "ERR2660262",  # Treated
+                    "ERR2660262",  # Normal
+                    "ERR2660263",  # Normal
+                    "ERR2660267",  # Treated
                     "ERR2660266",  # Treated
-                    "ERR2660269",  # Normal
-                    "ERR2660271",  # Normal
                     ])
 
 
@@ -97,12 +97,12 @@ rule genome_align_riboseq:
 rule RiboSeqPy_part1:
     input:
         aligned_file=expand("intermediate/RiboSeqPy/5-Aligned/{sample}.bam",
-                                sample=[
-                                        "ERR2660262",  # Treated
-                                        "ERR2660266",  # Treated
-                                        "ERR2660269",  # Normal
-                                        "ERR2660271",  # Normal
-                                        ]),
+                                                sample=[
+                    "ERR2660262",  # Normal
+                    "ERR2660263",  # Normal
+                    "ERR2660267",  # Treated
+                    "ERR2660266",  # Treated
+                    ]),
         
         # Formally this is an input since it could have changed
         read_length_offsets="intermediate/RiboSeqPy/readlength_offsets_eEF3.txt",
@@ -114,19 +114,20 @@ rule RiboSeqPy_part1:
     output:
         raw_assignments=expand("intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
                                 sample=[
-                                        "ERR2660262",  # Treated
-                                        "ERR2660266",  # Treated
-                                        "ERR2660269",  # Normal
-                                        "ERR2660271",  # Normal
-                                                        ]),
+                                                        
+                    "ERR2660262",  # Normal
+                    "ERR2660263",  # Normal
+                    "ERR2660267",  # Treated
+                    "ERR2660266",  # Treated
+                    ]),
         # Specify the start file since this is the one that was important for their supplementary figure
         metagene_table=expand("intermediate/RiboSeqPy/7-MetagTbl/{sample}_5-End_25-35_rpm_Start_iv_Meta_Sum.txt",
-                                        sample=[
-                                        "ERR2660262",  # Treated
-                                        "ERR2660266",  # Treated
-                                        "ERR2660269",  # Normal
-                                        "ERR2660271",  # Normal
-                                                        ]),
+                                                        sample=[
+                    "ERR2660262",  # Normal
+                    "ERR2660263",  # Normal
+                    "ERR2660267",  # Treated
+                    "ERR2660266",  # Treated
+                    ]),
 
     shell:
         """
