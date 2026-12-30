@@ -3,13 +3,7 @@ rule all:
         # expand will request all of the files we want from within the script 
         # rather than outside of it.
         # These will be added to the wildcards object as the 'sample' attribute
-        expand("intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
-                sample=[
-                    "ERR2660262",  # Treated
-                    "ERR2660266",  # Treated
-                    "ERR2660269",  # Normal
-                    "ERR2660271",  # Normal
-                    ])
+        "results/figure2plots/fig2e.png"
 
 
 rule trimming:
@@ -108,7 +102,7 @@ rule RiboSeqPy_part1:
         read_length_offsets="intermediate/RiboSeqPy/readlength_offsets_eEF3.txt",
 
         # We need to map our samples to their name in the read lengths offsets folder.
-        # For this I just put the IDs into the metadata table  
+        # For this I just put the IDs into the metadata table
         metadata="data/metadata_map.tsv"
 
     output:
@@ -127,6 +121,10 @@ rule RiboSeqPy_part1:
                                         "ERR2660269",  # Normal
                                         "ERR2660271",  # Normal
                                                         ]),
+
+        master_table_1="intermediate/RiboSeqPy/12-MasterTables/Master_table_ERR2660266_ERR2660262_cleaned.txt",
+        master_table_2="intermediate/RiboSeqPy/12-MasterTables/Master_table_ERR2660267_ERR2660263_cleaned.txt",
+
 
     shell:
         """
@@ -152,3 +150,18 @@ rule RiboSeqPy_part1:
         # Now the pipeline can be run 
         bash scripts/RiboSeqPy_run.sh {input.aligned_file} 
         """
+
+
+rule Fig2e:
+    input:
+        master_table_1="intermediate/RiboSeqPy/12-MasterTables/Master_table_ERR2660266_ERR2660262_cleaned.txt",
+        master_table_2="intermediate/RiboSeqPy/12-MasterTables/Master_table_ERR2660267_ERR2660263_cleaned.txt",
+
+    output:
+        "results/figure2plots/fig2e.png"
+
+    shell:
+        """
+        python scripts/Fig2e.py {input.master_table_1} {input.master_table_2} {output}        
+        """
+

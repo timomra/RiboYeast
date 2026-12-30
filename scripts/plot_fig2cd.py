@@ -11,9 +11,10 @@ import matplotlib.pyplot as plt
 from scipy import stats
 
 BASE   = "/scratch/grp/msc_appbio/RiboYeast_G12"
+
 COUNTS = f"{BASE}/intermediate/all_counts.txt"
-MAP    = f"{BASE}/intermediate/metadata_map.tsv"
-OUTDIR = f"{BASE}/intermediate/plots"
+MAP    = f"{BASE}/data/metadata_map.tsv"
+OUTDIR = f"{BASE}/results/figure2plots"
 os.makedirs(OUTDIR, exist_ok=True)
 
 meta = pd.read_csv(MAP, sep="\t")

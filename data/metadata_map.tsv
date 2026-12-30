@@ -1,9 +1,9 @@
-err	source	assay	condition	condition_mM	rep	fraction	RiboSeqPy_id
-ERR2660269	S6_eEF3_depleted_rep1	RNA	depleted	0.5 mM	rep1	rRNA-depleted total RNA	
-ERR2660271	S8_eEF3_depleted_rep2	RNA	depleted	0.5 mM	rep2	rRNA-depleted total RNA	
-ERR2660264	S5_eEF3_normal_rep1	RNA	normal	0 mM	rep1	rRNA-depleted total RNA	
-ERR2660265	S7_eEF3_normal_rep2	RNA	normal	0 mM	rep2	rRNA-depleted total RNA	
-ERR2660266	S2_eEF3_depleted_rep1	Ribo	depleted	0.5 mM	rep1	Ribosome protected fragments 25-34nt	MetS2_1m
-ERR2660267	S4_eEF3_depleted_rep2	Ribo	depleted	0.5 mM	rep2	Ribosome protected fragments 25-34nt	MetS4_1m
-ERR2660262	S1_eEF3_normal_rep1	Ribo	normal	0 mM	rep1	Ribosome protected fragments 25-34nt	WTS1_1m
-ERR2660263	S3_eEF3_normal_rep2	Ribo	normal	0 mM	rep2	Ribosome protected fragments 25-34nt	WTS3_1m
+err	source	assay	condition	condition_mM	rep	fraction
+ERR2660269	S6_eEF3_depleted_rep1	RNA	depleted	0.5 mM	rep1	rRNA-depleted total RNA
+ERR2660271	S8_eEF3_depleted_rep2	RNA	depleted	0.5 mM	rep2	rRNA-depleted total RNA
+ERR2660264	S5_eEF3_normal_rep1	RNA	normal	0 mM	rep1	rRNA-depleted total RNA
+ERR2660265	S7_eEF3_normal_rep2	RNA	normal	0 mM	rep2	rRNA-depleted total RNA
+ERR2660266	S2_eEF3_depleted_rep1	Ribo	depleted	0.5 mM	rep1	Ribosome protected fragments 25-34nt
+ERR2660267	S4_eEF3_depleted_rep2	Ribo	depleted	0.5 mM	rep2	Ribosome protected fragments 25-34nt
+ERR2660262	S1_eEF3_normal_rep1	Ribo	normal	0 mM	rep1	Ribosome protected fragments 25-34nt
+ERR2660263	S3_eEF3_normal_rep2	Ribo	normal	0 mM	rep2	Ribosome protected fragments 25-34nt
