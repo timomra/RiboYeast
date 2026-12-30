@@ -26,6 +26,8 @@
 
 
 
+# Ribo-seq analysis: 
 
+<img src="results/dag.png" alt="DAG" width="200">
 
 
