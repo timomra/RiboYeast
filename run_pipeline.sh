@@ -16,9 +16,11 @@ conda activate rpbp_new
 
 echo "Starting Snakemake pipeline"
 
-# snakemake --cores 1 --rerun-incomplete
-snakemake --cores 1 --rerun-incomplete -R RiboSeqPy_part1
+snakemake --cores 1
 
 
 echo "Snakemake Pipeline COMPLETE!"
 
+snakemake --dag | dot -Tpng > results/dag.png
+
+echo "DAG drawn!"
