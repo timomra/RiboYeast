@@ -55,7 +55,7 @@ def end5_counts(bam_path, chrom, start, end, strand):
     return counts
 
 print("5'-end RPM tracks")
-# plotting the figure2 a and b 
+# plotting the figure2 a and b
 fig, axes = plt.subplots(4, 1, figsize=(10, 9))
 
 for i, (gene, g) in enumerate(GENES.items()):
