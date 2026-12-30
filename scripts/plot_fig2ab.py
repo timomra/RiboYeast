@@ -1,8 +1,4 @@
 #!/usr/bin/env python3
-"""Fig 2a, 2b — Ribo-Seq browser tracks at YEF3 and PGK1 loci.
-
-Track = 5'-end read counts per genomic position, normalised to RPM.
-"""
 import os, subprocess
 import numpy as np
 import pysam
