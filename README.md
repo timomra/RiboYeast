@@ -26,8 +26,8 @@
 
 
 
-# Ribo-seq analysis: 
+# Ribo-seq Analysis Pipeline: 
 
-<img src="results/dag.png" alt="DAG" width="200">
+<img src="results/dag.png" alt="DAG" width="500">
 
 
