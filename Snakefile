@@ -10,7 +10,7 @@ RNASEQ_SAMPLES = [
         "ERR2660271", # Treated
         "ERR2660264", # Normal
         "ERR2660265"  # Normal
-]
+] 
 
 
 
@@ -20,7 +20,7 @@ rule all:
         # rather than outside of it.
         # These will be added to the wildcards object as the 'sample' attribute
         "results/figure2plots/fig2e.png",
-        expand("intermediate/Aligning_v2/{rnaseq_sample}.bam", rnaseq_sample=RNASEQ_SAMPLES),
+        expand("intermediate/Coverage_rnaseq/{rnaseq_sample}_forw.rpm.txt",rnaseq_sample=RNASEQ_SAMPLES)
         
 
 
@@ -199,7 +199,7 @@ rule ncrna_rnaseq:
         """
 
 
-rule genome_align_rna_seq:
+rule genome_align_rnaseq:
     input:
         expand("intermediate/ncRNA-out/subtracted_{rnaseq_sample}.fastq.gz", rnaseq_sample=RNASEQ_SAMPLES)
 
@@ -210,5 +210,28 @@ rule genome_align_rna_seq:
     shell:
         """
         bash scripts/aligning_updated.sh
+        """
+
+rule position_coverage_rnaseq:
+    input:
+        bam="intermediate/Aligning_v2/{rnaseq_sample}.bam",
+
+
+    output:
+        forw="intermediate/Coverage_rnaseq/{rnaseq_sample}_forw.rpm.txt",
+        rev="intermediate/Coverage_rnaseq/{rnaseq_sample}_rev.rpm.txt"
+    shell:
+        """
+        # this forum post demonstrates how to calculate the scaling factor for each BAM file
+        # https://www.biostars.org/p/306944/
+        scaling_factor=$(samtools view -c {input.bam} | awk '{{ print 1000000 / $1 }}')
+
+
+        # see https://bedtools.readthedocs.io/en/latest/content/tools/genomecov.html for 
+        # details of this tool
+        
+        # Since their output files are strand-specific, I did the same to make the next step easier
+        bedtools genomecov -scale $scaling_factor -d -strand + -ibam {input.bam} > {output.forw}
+        bedtools genomecov -scale $scaling_factor -d -strand - -ibam {input.bam} > {output.rev}
         """
 
