@@ -1,12 +1,30 @@
+RIBOSEQ_SAMPLES = [
+                    "ERR2660262",  # Normal
+                    "ERR2660263",  # Normal
+                    "ERR2660267",  # Treated
+                    "ERR2660266",  # Treated
+                    ]
+
+RNASEQ_SAMPLES = [
+        "ERR2660269", # Treated
+        "ERR2660271", # Treated
+        "ERR2660264", # Normal
+        "ERR2660265"  # Normal
+]
+
+
+
 rule all:
     input:
         # expand will request all of the files we want from within the script 
         # rather than outside of it.
         # These will be added to the wildcards object as the 'sample' attribute
-        "results/figure2plots/fig2e.png"
+        "results/figure2plots/fig2e.png",
+        expand("intermediate/Aligning_v2/{rnaseq_sample}.bam", rnaseq_sample=RNASEQ_SAMPLES),
+        
 
 
-rule trimming:
+rule trimming_riboseq:
     input:
         # data/{sample}.fastq
         "data/{sample}.fastq.gz"
@@ -45,7 +63,7 @@ rule quality_filtering_riboseq:
 
 
 
-rule ncrna:
+rule ncrna_riboseq:
     input:
         "intermediate/qual_filtered_{sample}.fastq"
     output:
@@ -88,15 +106,10 @@ rule genome_align_riboseq:
         """
 
 
-rule RiboSeqPy_part1:
+rule RiboSeqPy:
     input:
         aligned_file=expand("intermediate/RiboSeqPy/5-Aligned/{sample}.bam",
-                                                sample=[
-                    "ERR2660262",  # Normal
-                    "ERR2660263",  # Normal
-                    "ERR2660267",  # Treated
-                    "ERR2660266",  # Treated
-                    ]),
+                                                sample=RIBOSEQ_SAMPLES),
         
         # Formally this is an input since it could have changed
         read_length_offsets="intermediate/RiboSeqPy/readlength_offsets_eEF3.txt",
@@ -107,21 +120,10 @@ rule RiboSeqPy_part1:
 
     output:
         raw_assignments=expand("intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
-                                sample=[
-                                                        
-                    "ERR2660262",  # Normal
-                    "ERR2660263",  # Normal
-                    "ERR2660267",  # Treated
-                    "ERR2660266",  # Treated
-                    ]),
+                                sample=RIBOSEQ_SAMPLES),
         # Specify the start file since this is the one that was important for their supplementary figure
         metagene_table=expand("intermediate/RiboSeqPy/7-MetagTbl/{sample}_5-End_25-35_rpm_Start_iv_Meta_Sum.txt",
-                                                        sample=[
-                    "ERR2660262",  # Normal
-                    "ERR2660263",  # Normal
-                    "ERR2660267",  # Treated
-                    "ERR2660266",  # Treated
-                    ]),
+                                                        sample=RIBOSEQ_SAMPLES),
 
         master_table_1="intermediate/RiboSeqPy/12-MasterTables/Master_table_ERR2660266_ERR2660262_cleaned.txt",
         master_table_2="intermediate/RiboSeqPy/12-MasterTables/Master_table_ERR2660267_ERR2660263_cleaned.txt",
@@ -164,5 +166,49 @@ rule Fig2e:
     shell:
         """
         python scripts/Fig2e.py {input.master_table_1} {input.master_table_2} {output}        
+        """
+
+
+
+
+# RNA-seq 
+
+rule Trimming_rnaseq:
+    input:
+        expand("data/{rnaseq_sample}.fastq.gz",rnaseq_sample=RNASEQ_SAMPLES)
+
+    output:
+        expand("intermediate/1-Trimming/trimmed_{rnaseq_sample}.fastq.gz",rnaseq_sample=RNASEQ_SAMPLES)
+
+    shell:
+        """
+        bash scripts/trimming.sh                
+        """
+
+
+rule ncrna_rnaseq:
+    input:
+        expand("intermediate/1-Trimming/trimmed_{rnaseq_sample}.fastq.gz",rnaseq_sample=RNASEQ_SAMPLES)
+
+    output:
+        expand("intermediate/ncRNA-out/subtracted_{rnaseq_sample}.fastq.gz", rnaseq_sample=RNASEQ_SAMPLES)
+
+    shell:
+        """
+        bash scripts/ncrna.sh
+        """
+
+
+rule genome_align_rna_seq:
+    input:
+        expand("intermediate/ncRNA-out/subtracted_{rnaseq_sample}.fastq.gz", rnaseq_sample=RNASEQ_SAMPLES)
+
+    output:
+        bam=expand("intermediate/Aligning_v2/{rnaseq_sample}.bam", rnaseq_sample=RNASEQ_SAMPLES),
+        bai=expand("intermediate/Aligning_v2/{rnaseq_sample}.bam.bai", rnaseq_sample=RNASEQ_SAMPLES)
+
+    shell:
+        """
+        bash scripts/aligning_updated.sh
         """
 
