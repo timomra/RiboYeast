@@ -13,6 +13,7 @@ def normalised_metagene(
         ref_genome,
         outfile_dir,
         outfile_id,
+        counts_threshold=30,  # We have to scale this to an RPM threshold value for each sample  
         span = 90,
         chr_list = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','Mito'],
         ):
@@ -35,10 +36,21 @@ def normalised_metagene(
     # ================================================
     # Calculate the scaled threshold
     # ================================================
-    # fix later
-    bamfile = pysam.AlignmentFile(riboseq_bamfile, "rb")
-    threshold = 0.5
+    # Unfortunately, the RiboSeqPy programme does not save these values, 
+    # which is inefficient and wasteful of computational resources. as it 
+    # means we have to parse the entire BAM file again, for a step that shouldnt even require this.  
+    
+    bam = pysam.AlignmentFile(riboseq_bamfile, "rb")
 
+    nreads = 0
+    for read in bam.fetch(): 
+        if read.get_tag("NH")==1:
+            nreads +=1
+
+    rpm_scale = nreads/1000000
+
+    threshold=counts_threshold/rpm_scale
+    print(f"RPM Threshold: {threshold}")
     
 
     # ================================================

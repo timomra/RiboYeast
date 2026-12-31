@@ -15,7 +15,7 @@ RNASEQ_SAMPLES = [
 # Mapping the ribo-seq samples to their corresponding RNA-seq
 RIBO_RNA = {
     # Ribo        # RNA
-    "ERR2660269": "ERR2660265"  ,
+    "ERR2660263": "ERR2660265"  ,
     "ERR2660262": "ERR2660264"  ,
     "ERR2660267": "ERR2660271"  ,
     "ERR2660266": "ERR2660269"
@@ -25,14 +25,11 @@ RIBO_RNA = {
 
 rule all:
     input:
-        # expand will request all of the files we want from within the script 
-        # rather than outside of it.
-        # These will be added to the wildcards object as the 'sample' attribute
         "results/figure2plots/fig2cd_reproducibility.png",
         "results/figure2plots/fig2e.png",
         "results/figure3.png",
-        expand("intermediate/Coverage_rnaseq/{rnaseq_sample}_forw.rpm.txt",rnaseq_sample=RNASEQ_SAMPLES)
-        
+        "results/fig4cd.png" 
+
 
 
 rule trimming_riboseq:
@@ -119,6 +116,9 @@ rule genome_align_riboseq:
 
 rule RiboSeqPy:
     input:
+        # expand will request all of the files we want from within the script 
+        # rather than outside of it.
+        # These will be added to the wildcards object as the 'sample' attribute 
         aligned_file=expand("intermediate/RiboSeqPy/5-Aligned/{sample}.bam",
                                                 sample=RIBOSEQ_SAMPLES),
         
@@ -322,7 +322,7 @@ rule Fig4cd:
         )
 
     output:
-        "fig4cd.png"
+        "results/fig4cd.png"
 
     params:
         # For simplicity, I did not use snakemake to handle the grouping of batched samples
@@ -332,7 +332,7 @@ rule Fig4cd:
     shell:
         """
         python scripts/Fig4cd.py {params.inputdir} {output}
-        
+
         """
 
 
@@ -349,7 +349,6 @@ rule counts:
         """
 
 
-
 rule Fig2cd:
     input:
         "data/metadata_map.tsv",
@@ -362,5 +361,3 @@ rule Fig2cd:
         """
         python scripts/plot_fig2cd.py 
         """
-
-        

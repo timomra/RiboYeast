@@ -10,7 +10,12 @@ import os  # delete later...
 
 def generate_fig4cd(input_dir,output_path):
     
-    print(os.listdir(input_dir))
+    
+
+
+    with open(output_path,"wt") as file:
+        file.write("Fig4cd placeholder")
+        file.write(str(os.listdir(input_dir)))
 
 
 
