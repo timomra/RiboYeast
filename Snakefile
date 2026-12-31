@@ -19,6 +19,7 @@ rule all:
         # expand will request all of the files we want from within the script 
         # rather than outside of it.
         # These will be added to the wildcards object as the 'sample' attribute
+        "results/figure2plots/fig2cd_reproducibility.png",
         "results/figure2plots/fig2e.png",
         "results/figure3.png",
         expand("intermediate/Coverage_rnaseq/{rnaseq_sample}_forw.rpm.txt",rnaseq_sample=RNASEQ_SAMPLES)
@@ -240,7 +241,6 @@ rule Fig3:
         python scripts/Fig3_analysis.py
         """
 
-    
 
 
 rule position_coverage_rnaseq:
@@ -267,3 +267,29 @@ rule position_coverage_rnaseq:
         bedtools genomecov -scale $scaling_factor -d -strand - -ibam {input.bam} > {output.rev}
         """
 
+
+rule counts:
+    input:
+        bam=expand("intermediate/Aligning_v2/{rnaseq_sample}.bam",rnaseq_sample=RNASEQ_SAMPLES)
+
+    output:
+        "intermediate/all_counts.txt"
+
+    shell:
+        """
+        bash scripts/feature_counts.sh
+        """
+
+
+rule Fig2cd:
+    input:
+        "data/metadata_map.tsv",
+        "intermediate/all_counts.txt"
+    
+    output:
+        "results/figure2plots/fig2cd_reproducibility.png"
+
+    shell:
+        """
+        python scripts/plot_fig2cd.py 
+        """
