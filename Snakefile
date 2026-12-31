@@ -12,6 +12,15 @@ RNASEQ_SAMPLES = [
         "ERR2660265"  # Normal
 ] 
 
+# Mapping the ribo-seq samples to their corresponding RNA-seq
+RIBO_RNA = {
+    # Ribo        # RNA
+    "ERR2660269": "ERR2660265"  ,
+    "ERR2660262": "ERR2660264"  ,
+    "ERR2660267": "ERR2660271"  ,
+    "ERR2660266": "ERR2660269"
+}
+
 
 
 rule all:
@@ -149,10 +158,9 @@ rule RiboSeqPy:
             # Then add it beside it's corresponding label
             echo "$label\t$filename" >>  intermediate/RiboSeqPy/Param.in
             
-
         done;
         
-        # Now the pipeline can be run 
+        # Now the RiboSeqPy Software can be run 
         bash scripts/RiboSeqPy_run.sh {input.aligned_file} 
         """
 
@@ -172,9 +180,7 @@ rule Fig2e:
 
 
 
-
 # RNA-seq 
-
 rule Trimming_rnaseq:
     input:
         expand("data/{rnaseq_sample}.fastq.gz",rnaseq_sample=RNASEQ_SAMPLES)
@@ -248,7 +254,6 @@ rule position_coverage_rnaseq:
         bam="intermediate/Aligning_v2/{rnaseq_sample}.bam",
         
 
-
     output:
         forw="intermediate/Coverage_rnaseq/{rnaseq_sample}_forw.rpm.txt",
         rev="intermediate/Coverage_rnaseq/{rnaseq_sample}_rev.rpm.txt"
@@ -260,11 +265,74 @@ rule position_coverage_rnaseq:
 
 
         # see https://bedtools.readthedocs.io/en/latest/content/tools/genomecov.html for 
-        # details of this tool
-        
+        # details of this tool 
         # Since their output files are strand-specific, I did the same to make the next step easier
         bedtools genomecov -scale $scaling_factor -d -strand + -ibam {input.bam} > {output.forw}
         bedtools genomecov -scale $scaling_factor -d -strand - -ibam {input.bam} > {output.rev}
+        """
+
+
+
+
+def paired_inputs(wildcard):
+    """
+    The purpose of this function is to match each ribo-seq sample to it's 
+    corresponding RNA-seq sample for when we feed it into the normalised metagenes rule.
+
+    # See https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html (the unpack() section) 
+    """
+    # the ribo attribute will be called by the next function, when we run it 
+    # from the figure4cd rule   
+    rna = RIBO_RNA[wildcard.ribo]
+    return {
+        "riboseq_file": f"intermediate/RiboSeqPy/9-Assigncorr/{wildcard.ribo}_5-End_28-33_idx_iv_assign_rpm.h5",
+        "rnaseqfile_for": f"intermediate/Coverage_rnaseq/{rna}_forw.rpm.txt",
+        "rnaseqfile_rev":  f"intermediate/Coverage_rnaseq/{rna}_rev.rpm.txt",
+        "riboseq_bamfile": f"intermediate/RiboSeqPy/5-Aligned/{wildcard.ribo}.bam",
+    }
+
+
+rule ribo_rna_seq_normalised_metagenetables:
+    input:
+        unpack(paired_inputs),
+        ref_genome="data/genome.gtf.gz"
+
+    output:
+        "intermediate/normalised_metagenes/{ribo}_stop_normalisedmetagene.csv",
+        "intermediate/normalised_metagenes/{ribo}_start_normalisedmetagene.csv"
+
+    params:
+        outfile_dir="intermediate/normalised_metagenes/",
+    
+    shell:
+        """ 
+        python scripts/ribo_rna_metagene.py {input.riboseq_file} {input.rnaseqfile_for} {input.rnaseqfile_rev} {input.riboseq_bamfile} {input.ref_genome} {params.outfile_dir} {wildcards.ribo}    
+        """
+
+
+rule Fig4cd:
+    input:
+        expand(
+             "intermediate/normalised_metagenes/{ribo}_stop_normalisedmetagene.csv",
+             ribo = RIBOSEQ_SAMPLES
+        ),
+        expand(
+             "intermediate/normalised_metagenes/{ribo}_start_normalisedmetagene.csv",
+             ribo = RIBOSEQ_SAMPLES
+        )
+
+    output:
+        "fig4cd.png"
+
+    params:
+        # For simplicity, I did not use snakemake to handle the grouping of batched samples
+        # which is a limitation of this pipeline.
+        inputdir="intermediate/normalised_metagenes/"
+
+    shell:
+        """
+        python scripts/Fig4cd.py {params.inputdir} {output}
+        
         """
 
 
@@ -281,6 +349,7 @@ rule counts:
         """
 
 
+
 rule Fig2cd:
     input:
         "data/metadata_map.tsv",
@@ -293,3 +362,5 @@ rule Fig2cd:
         """
         python scripts/plot_fig2cd.py 
         """
+
+        

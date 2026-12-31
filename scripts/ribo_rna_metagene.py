@@ -32,11 +32,13 @@ def normalised_metagene(
     # Parse in the .gtf file
     ref_genome = pysam.TabixFile(ref_genome, parser=pysam.asGTF())
 
-
+    # ================================================
     # Calculate the scaled threshold
+    # ================================================
     # fix later
     bamfile = pysam.AlignmentFile(riboseq_bamfile, "rb")
     threshold = 0.5
+
     
 
     # ================================================
@@ -195,6 +197,8 @@ def normalised_metagene(
 def main():
     if len(sys.argv) !=8:
         sys.exit("Invalid number of arguments passed")
+
+
 
     normalised_metagene(
         riboseq_file    = sys.argv[1], # Ribo-seq files  
