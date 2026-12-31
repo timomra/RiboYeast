@@ -130,7 +130,7 @@ rule RiboSeqPy:
         metadata="data/metadata_map.tsv"
 
     output:
-        raw_assignments=expand("intermediate/RiboSeqPy/6-AssignRaw/{sample}_5-End_25-35_iv.h5",
+        raw_assignments=expand("intermediate/RiboSeqPy/9-Assigncorr/{sample}.h5",
                                 sample=RIBOSEQ_SAMPLES),
         # Specify the start file since this is the one that was important for their supplementary figure
         metagene_table=expand("intermediate/RiboSeqPy/7-MetagTbl/{sample}_5-End_25-35_rpm_Start_iv_Meta_Sum.txt",
@@ -162,6 +162,17 @@ rule RiboSeqPy:
         
         # Now the RiboSeqPy Software can be run 
         bash scripts/RiboSeqPy_run.sh {input.aligned_file} 
+
+        # Annoyingly, RiboSeqPy generates weird and inconsistent file names into the 9-Assigncorr/ 
+        # directory, making it difficult to chain to the rest of the pipeline. 
+        # For this reason, we change the name of these files. 
+        for sample in {input.aligned_file};
+            do 
+            filename=$(echo "$sample" | grep -o "[^/]*.bam" | grep -o '^[^.]*')
+
+            mv intermediate/RiboSeqPy/9-Assigncorr/$filename*.h5 intermediate/RiboSeqPy/9-Assigncorr/$filename.h5
+
+            done;
         """
 
 
@@ -285,7 +296,7 @@ def paired_inputs(wildcard):
     # from the figure4cd rule   
     rna = RIBO_RNA[wildcard.ribo]
     return {
-        "riboseq_file": f"intermediate/RiboSeqPy/9-Assigncorr/{wildcard.ribo}_5-End_28-33_idx_iv_assign_rpm.h5",
+        "riboseq_file": f"intermediate/RiboSeqPy/9-Assigncorr/{wildcard.ribo}.h5",
         "rnaseqfile_for": f"intermediate/Coverage_rnaseq/{rna}_forw.rpm.txt",
         "rnaseqfile_rev":  f"intermediate/Coverage_rnaseq/{rna}_rev.rpm.txt",
         "riboseq_bamfile": f"intermediate/RiboSeqPy/5-Aligned/{wildcard.ribo}.bam",
