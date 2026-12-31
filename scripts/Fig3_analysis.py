@@ -23,7 +23,7 @@ sample_names = {
 #read FPKM files produced by cufflinks, make gene IDs row labels and select FPKM to keep expression value column
 columns = {}
 for run, name in sample_names.items():
-    path = Path("Cufflinks") / run / "genes.fpkm_tracking"
+    path = Path("Cufflinks_final") / run / "genes.fpkm_tracking"
     t = pd.read_csv(path, sep="\t")
     columns[name] = t.set_index("gene_id")["FPKM"]
 
@@ -41,7 +41,7 @@ print(fpkm.index.is_unique)
 # %%
 #gtf file read, lines beginning with # ignored, no header, assign names to fields
 gtf = pd.read_csv(
-    "ScerR64-1-1.85.gtf", sep="\t", comment="#", header=None,
+    "../data/ScerR64-1-1.85.gtf", sep="\t", comment="#", header=None,
     names=["seqname", "source", "feature", "start", "end", "score", "strand", "frame", "attributes"]
 )
 
@@ -164,12 +164,12 @@ for ax, (title, (x, y, w)) in zip(axes, plots.items()):
     ax.set_title(title)
     
 plt.tight_layout()
-plt.savefig("figure3.png", dpi=300, bbox_inches="tight")
+plt.savefig("../results/figure3.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # %%
 #make directory called go-lists
-go = Path("go_lists")
+go = Path("../results/go_lists")
 go.mkdir(exist_ok=True)
 
 #keep only genes that are up regulated, save names in list
@@ -245,7 +245,7 @@ plt.show()
 
 # %%
 #new folder for filtred lists
-out_filtered = Path("go_lists_cutoff4.5")
+out_filtered = Path("../results/go_lists_cutoff4.5")
 out_filtered.mkdir(exist_ok=True)
 
 #save lists as before
