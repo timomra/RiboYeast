@@ -26,7 +26,7 @@
 
 
 
-# Ribo-seq Analysis Pipeline: 
+# Integrated Ribo-seq & RNA-seq Analysis Pipeline: 
 
 <img src="results/dag.png" alt="DAG" width="700">
 
