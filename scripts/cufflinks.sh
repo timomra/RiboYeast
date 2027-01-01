@@ -11,7 +11,8 @@
 set -euo pipefail
 
 module load anaconda3
-source activate cufflinks
+eval "$(conda shell.bash hook)"
+source activate riboseq
 
 BASE_DIR="/scratch/grp/msc_appbio/RiboYeast_G12"
 BAM_DIR="${BASE_DIR}/intermediate/Aligned_BAM"

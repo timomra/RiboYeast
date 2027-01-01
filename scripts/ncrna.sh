@@ -5,6 +5,7 @@
 #SBATCH --time=4:00:00
 
 module load anaconda3
+eval "$(conda shell.bash hook)"
 conda activate riboseq
 
 BASE_DIR="/scratch/grp/msc_appbio/RiboYeast_G12/"
