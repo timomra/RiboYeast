@@ -136,7 +136,6 @@ rule RiboSeqPy:
         # RiboSeqPy reruns whenever the contents of Param.in change.
         # Adding or removing this line also triggers a rerun.
         param_file = "intermediate/RiboSeqPy/Param.in"
-        param_file = "intermediate/RiboSeqPy/Param.in"
 
 
     output:
