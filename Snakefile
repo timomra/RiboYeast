@@ -28,7 +28,10 @@ rule all:
         "results/figure2plots/fig2cd_reproducibility.png",
         "results/figure2plots/fig2e.png",
         "results/figure3.png",
-        "results/fig4cd.png" 
+        "results/fig4cd.png",
+        "results/Fig5_tables/low_coverage_peptides.txt",
+        "results/Fig5_tables/high_coverage_peptides.txt",
+        "results/Fig5_tables/background_coverage_peptides.txt"
 
 
 
@@ -343,8 +346,8 @@ rule Fig4cd:
     shell:
         """
         python scripts/Fig4cd.py {params.inputdir} {output}
-
         """
+
 
 
 rule counts:
@@ -371,4 +374,21 @@ rule Fig2cd:
     shell:
         """
         python scripts/plot_fig2cd.py 
+        """
+
+rule Fig5_tables:
+    input:
+        master_table_1="intermediate/RiboSeqPy/12-MasterTables/Master_table_ERR2660266_ERR2660262_cleaned.txt",
+        master_table_2="intermediate/RiboSeqPy/12-MasterTables/Master_table_ERR2660267_ERR2660263_cleaned.txt",
+
+
+    output:
+        out_lowcov = "results/Fig5_tables/low_coverage_peptides.txt",
+        out_highcov = "results/Fig5_tables/high_coverage_peptides.txt",
+        cov_background = "results/Fig5_tables/background_coverage_peptides.txt"
+
+
+    shell:
+        """
+        python scripts/Fig5_tables.py {input.master_table_1} {input.master_table_2} {output.out_highcov} {output.out_lowcov} {output.cov_background}
         """
