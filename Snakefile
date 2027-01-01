@@ -172,6 +172,10 @@ rule RiboSeqPy:
         # Now the RiboSeqPy Software can be run 
         bash scripts/RiboSeqPy_run.sh {input.aligned_file} 
 
+	
+	# Remove the tables from 11-codonTables so that RiboSeqPy will generate them newly every time
+	rm -f intermediate/RiboSeqPy/11-codonTables/*_codon_table_[AB].txt
+
         # Annoyingly, RiboSeqPy generates weird and inconsistent file names into the 9-Assigncorr/ 
         # directory, making it difficult to chain to the rest of the pipeline. 
         # For this reason, we change the name of these files. 
