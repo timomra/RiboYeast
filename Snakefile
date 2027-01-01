@@ -130,7 +130,14 @@ rule RiboSeqPy:
 
         # We need to map our samples to their name in the read lengths offsets folder.
         # For this I just put the IDs into the metadata table
-        metadata="data/metadata_map.tsv"
+        metadata="data/metadata_map.tsv",
+        
+        # Comment this line out if you dont want RiboSeqPy to run every time... 
+        # RiboSeqPy reruns whenever the contents of Param.in change.
+        # Adding or removing this line also triggers a rerun.
+        param_file = "intermediate/RiboSeqPy/Param.in"
+        param_file = "intermediate/RiboSeqPy/Param.in"
+
 
     output:
         raw_assignments=expand("intermediate/RiboSeqPy/9-Assigncorr/{sample}.h5",
