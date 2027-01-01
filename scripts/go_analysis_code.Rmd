@@ -1,0 +1,442 @@
+---
+title: "Go_analysis"
+output: word_document
+date: "2026-12-30"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, message=FALSE, warning=FALSE}
+library(clusterProfiler)
+library(org.Sc.sgd.db)
+library(ggplot2)
+```
+
+Make background list
+
+```{r}
+background <- readLines("go_lists_final/go_background.txt")
+
+```
+
+
+# Ribosome - down-regulated
+## Biological Process
+
+```{r}
+ribo_down_genes <- readLines("go_lists_final/ribo_down.txt")
+
+ribo_down_go <- enrichGO(gene = ribo_down_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "BP",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+
+
+```{r}
+enrichplot::dotplot(
+  ribo_down_go,
+  showCategory = 10,
+  title = "GO BP: ribo_down"
+)
+```
+```{r}
+head(as.data.frame(ribo_down_go), 5)
+```
+
+
+## Cellular Component
+
+```{r}
+ribo_down_go_cc <- enrichGO(gene = ribo_down_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "CC",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+enrichplot::dotplot(
+  ribo_down_go_cc,
+  showCategory = 10,
+  title = "GO CC: ribo_down"
+)
+```
+
+## Molecular Function
+
+```{r}
+ribo_down_go_mf <- enrichGO(gene = ribo_down_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "MF",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+enrichplot::dotplot(
+  ribo_down_go_mf,
+  showCategory = 10,
+  title = "GO MF: ribo_down"
+)
+```
+
+
+# Ribosome - up-regulated
+## Biological Process
+
+```{r}
+ribo_up_genes <- readLines("go_lists_final/ribo_up.txt")
+
+ribo_up_go <- enrichGO(gene = ribo_up_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "BP",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+head(as.data.frame(ribo_up_go))
+```
+
+## Cellular Component
+
+```{r}
+ribo_up_go_cc <- enrichGO(gene = ribo_up_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "CC",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+head(as.data.frame(ribo_up_go_cc))
+```
+
+## Molecular Function
+
+```{r}
+ribo_up_go_mf <- enrichGO(gene = ribo_up_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "MF",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+head(as.data.frame(ribo_up_go_mf))
+```
+
+
+
+
+# RNA - down-regulated
+## Biological Process
+
+```{r}
+rna_down_genes <- readLines("go_lists_final/rna_down.txt")
+
+rna_down_go <- enrichGO(gene = rna_down_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "BP",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+
+
+```{r}
+enrichplot::dotplot(
+  rna_down_go,
+  showCategory = 10,
+  title = "GO BP: RNA_down"
+)
+```
+
+```{r}
+head(as.data.frame(rna_down_go), 5)
+```
+
+## Cellular Component
+
+```{r}
+rna_down_go_cc <- enrichGO(gene = rna_down_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "CC",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+enrichplot::dotplot(
+  rna_down_go_cc,
+  showCategory = 10,
+  title = "GO CC: RNA_down"
+)
+```
+
+## Molecular Function
+
+```{r}
+rna_down_go_mf <- enrichGO(gene = rna_down_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "MF",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+enrichplot::dotplot(
+  rna_down_go_mf,
+  showCategory = 10,
+  title = "GO MF: RNA_down"
+)
+```
+
+
+# RNA - up-regulated
+## Biological Process
+
+```{r}
+rna_up_genes <- readLines("go_lists_final/rna_up.txt")
+
+rna_up_go <- enrichGO(gene = rna_up_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "BP",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+
+
+```{r}
+enrichplot::dotplot(
+  rna_up_go,
+  showCategory = 10,
+  title = "GO BP: RNA_up"
+)
+```
+
+```{r}
+head(as.data.frame(rna_up_go), 5)
+```
+
+
+
+## Cellular Component
+
+```{r}
+rna_up_go_cc <- enrichGO(gene = rna_up_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "CC",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+enrichplot::dotplot(
+  rna_up_go_cc,
+  showCategory = 10,
+  title = "GO CC: RNA_up"
+)
+```
+
+## Molecular Function
+
+```{r}
+rna_up_go_mf <- enrichGO(gene = rna_up_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "MF",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+head(as.data.frame(rna_up_go_mf))
+```
+
+# Ribosomal Load - down-regulated
+## Biological Process
+
+```{r}
+load_down_genes <- readLines("go_lists_final/load_down.txt")
+
+load_down_go <- enrichGO(gene = load_down_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "BP",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+
+
+```{r}
+enrichplot::dotplot(
+  load_down_go,
+  showCategory = 10,
+  title = "GO BP: load_down"
+)
+```
+
+```{r}
+head(as.data.frame(load_down_go), 5)
+```
+
+## Cellular Component
+
+```{r}
+load_down_go_cc <- enrichGO(gene = load_down_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "CC",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+head(as.data.frame(load_down_go_cc))
+```
+
+## Molecular Function
+
+```{r}
+load_down_go_mf <- enrichGO(gene = load_down_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "MF",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+enrichplot::dotplot(
+  load_down_go_mf,
+  showCategory = 10,
+  title = "GO MF: load_down"
+)
+```
+
+# Ribosomal Load - up-regulated
+## Biological Process
+
+```{r}
+load_up_genes <- readLines("go_lists_final/load_up.txt")
+
+load_up_go <- enrichGO(gene = load_up_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "BP",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+head(as.data.frame(load_up_go))
+```
+
+## Cellular Component
+
+```{r}
+load_up_go_cc <- enrichGO(gene = load_up_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "CC",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+head(as.data.frame(load_up_go_cc))
+```
+
+## Molecular Function
+
+```{r}
+load_up_go_mf <- enrichGO(gene = load_up_genes,
+                universe = background,
+                OrgDb = org.Sc.sgd.db,
+                keyType = "ORF",
+                ont = "MF",
+                pAdjustMethod = "BH",
+                pvalueCutoff = 0.05,
+                qvalueCutoff = 1)
+
+```
+
+```{r}
+head(as.data.frame(load_up_go_mf))
+```
+
+
+
+
+
+
