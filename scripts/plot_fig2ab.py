@@ -7,8 +7,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 BASE = "/scratch/grp/msc_appbio/RiboYeast_G12"
-ALN  = BASE + "/intermediate/Aligning"
-OUT  = BASE + "/intermediate/plots"
+ALN  = BASE + "/intermediate/Aligning_v2"
+OUT  = BASE + "/results/figure2plots"
 os.makedirs(OUT, exist_ok=True)
 
 # putting the gene from the Ensembl, see paper method

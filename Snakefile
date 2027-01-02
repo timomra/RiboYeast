@@ -25,6 +25,7 @@ RIBO_RNA = {
 
 rule all:
     input:
+        "results/figure2plots/fig2ab_tracks.png",
         "results/figure2plots/fig2cd_reproducibility.png",
         "results/figure2plots/fig2e.png",
         "results/figure3.png",
@@ -373,6 +374,20 @@ rule counts:
         """
 
 
+rule Fig2ab:
+    input:
+        bam=expand("intermediate/Aligning_v2/{rnaseq_sample}.bam",rnaseq_sample=RNASEQ_SAMPLES)
+
+    output:
+        "results/figure2plots/fig2ab_tracks.png"
+
+    shell:
+        """
+        python scripts/plot_fig2ab.py 
+
+        """
+
+
 rule Fig2cd:
     input:
         "data/metadata_map.tsv",
@@ -385,6 +400,10 @@ rule Fig2cd:
         """
         python scripts/plot_fig2cd.py 
         """
+
+
+
+
 
 rule Fig5_tables:
     input:
